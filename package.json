@@ -1,0 +1,31 @@
+{
+  "name": "wc2026-hub",
+  "version": "1.0.0",
+  "description": "White-label World Cup 2026 player engagement portal + Telegram broadcast hub",
+  "license": "MIT",
+  "author": "Oriones Softtech",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/ --ext .ts,.tsx",
+    "lint:fix": "eslint src/ --ext .ts,.tsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,json}\"",
+    "digest": "tsx scripts/digest.ts",
+    "check-pii": "bash scripts/check-no-pii.sh",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.0",
+    "@typescript-eslint/eslint-plugin": "^8.59.4",
+    "@typescript-eslint/parser": "^8.59.4",
+    "eslint": "^10.4.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "prettier": "^3.8.3",
+    "tsx": "^4.22.2",
+    "typescript": "^6.0.3"
+  }
+}

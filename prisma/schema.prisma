@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// === PII-FREE BY CONTRACT ===
+// This database stores engagement analytics ONLY.
+// It does NOT store name, email, phone, address, DOB, deposit history,
+// or any other PII from the brand's user database.
+// Player identity = opaque player_id from CRM magic-link JWT.
+// If you find yourself wanting to add a PII column, STOP — surface to Ferr.
+
+model Player {
+  id            String   @id // = player_id from CRM
+  brand_id      String
+  first_seen_at DateTime @default(now())
+  last_seen_at  DateTime @updatedAt
+
+  events      EngagementEvent[]
+  predictions Prediction[]
+  pushSubs    PushSubscription[]
+
+  @@index([brand_id])
+}
+
+model EngagementEvent {
+  id          String   @id @default(cuid())
+  player_id   String
+  brand_id    String
+  event_type  String // 'page_view' | 'prediction_submitted' | 'push_clicked' | etc.
+  metadata    Json // event-specific, schemaless
+  occurred_at DateTime @default(now())
+
+  player Player @relation(fields: [player_id], references: [id])
+
+  @@index([player_id])
+  @@index([brand_id, event_type, occurred_at])
+}
+
+model Prediction {
+  id           String    @id @default(cuid())
+  player_id    String
+  brand_id     String
+  match_id     String
+  pick         String // 'home' | 'draw' | 'away'
+  exact_score  String? // optional, "2-1"
+  submitted_at DateTime  @default(now())
+  settled_at   DateTime?
+  points       Int?
+
+  player Player @relation(fields: [player_id], references: [id])
+
+  @@unique([player_id, match_id])
+  @@index([brand_id, match_id])
+}
+
+model PushSubscription {
+  id           String    @id @default(cuid())
+  player_id    String
+  brand_id     String
+  endpoint     String    @unique
+  p256dh       String
+  auth         String
+  created_at   DateTime  @default(now())
+  last_used_at DateTime?
+
+  player Player @relation(fields: [player_id], references: [id])
+
+  @@index([brand_id])
+}

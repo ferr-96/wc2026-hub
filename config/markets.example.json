@@ -1,0 +1,28 @@
+{
+  "markets": [
+    {
+      "market_id": "th",
+      "display_name": "Thailand",
+      "currency": "THB",
+      "language": "th",
+      "locale": "th-TH",
+      "timezone": "Asia/Bangkok"
+    },
+    {
+      "market_id": "my",
+      "display_name": "Malaysia",
+      "currency": "MYR",
+      "language": "ms",
+      "locale": "ms-MY",
+      "timezone": "Asia/Kuala_Lumpur"
+    },
+    {
+      "market_id": "ph",
+      "display_name": "Philippines",
+      "currency": "PHP",
+      "language": "en",
+      "locale": "en-PH",
+      "timezone": "Asia/Manila"
+    }
+  ]
+}
