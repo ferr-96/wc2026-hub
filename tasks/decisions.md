@@ -29,7 +29,19 @@ Every non-trivial decision logged here for Ferr's daily review.
 - **Chosen:** B — PostgreSQL via Prisma ORM
 - **Reason:** Multi-brand indexed queries at scale, relational integrity for player→events, Ferr's existing infrastructure uses PG. Prisma provides type-safe queries and migration management.
 
-## [2026-05-19 00:03] PII guard: pre-commit hook + schema grep
+## [2026-05-19 00:03] Primary market: PHP (Philippines)
+- **Context:** Which market to launch first
+- **Options considered:** TH, MY, PH simultaneously vs. PH first
+- **Chosen:** PH first
+- **Reason:** Ferr's direction. Other markets (TH, MY) follow after PH is stable.
+
+## [2026-05-19 00:04] Hosting: New dedicated DigitalOcean droplet
+- **Context:** Where to deploy wc2026-hub
+- **Options considered:** (A) Existing VPS, (B) New dedicated droplet
+- **Chosen:** B — New dedicated droplet, Ferr provisioning via DO console
+- **Reason:** Clean separation from other services. Ferr authorizing spend directly.
+
+## [2026-05-19 00:05] PII guard: pre-commit hook + schema grep
 - **Context:** How to enforce PII-free data model
 - **Options considered:** (A) Code review only, (B) Automated pre-commit grep, (C) Custom Prisma generator
 - **Chosen:** B — Shell script grepping Prisma schema for PII column names, wired as pre-commit hook

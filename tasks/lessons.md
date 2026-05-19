@@ -11,4 +11,7 @@ Review at session start.
 
 ---
 
-_No lessons yet. Bootstrap phase._
+## [2026-05-19] grep -P not supported in Git Bash on Windows
+- **What happened:** PII check script used `grep -P` (Perl regex), which silently fails on Git Bash for Windows, allowing PII columns through undetected
+- **Root cause:** Git Bash ships with grep that doesn't support `-P` flag. The warning was printed but grep returned 0 (no match) instead of actually matching
+- **Rule:** Always use POSIX-compatible `grep -E` (extended regex) or `grep -i` patterns in shell scripts. Never rely on `-P` flag for cross-platform scripts.

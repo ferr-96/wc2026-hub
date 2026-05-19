@@ -9,9 +9,9 @@ if [ ! -f "$SCHEMA" ]; then
   exit 0
 fi
 
-PII_PATTERNS='^\s+(name|email|phone|address|dob|birthday|passport|ic|nric|ssn|first_name|last_name|mobile|date_of_birth)\s'
+PII_KEYWORDS="name|email|phone|address|dob|birthday|passport|ic|nric|ssn|first_name|last_name|mobile|date_of_birth"
 
-if grep -iP "$PII_PATTERNS" "$SCHEMA"; then
+if grep -iE "^[[:space:]]+(${PII_KEYWORDS})[[:space:]]" "$SCHEMA"; then
   echo ""
   echo "❌ PII COLUMN DETECTED in $SCHEMA"
   echo "This database is PII-free by contract. Player identity = opaque player_id only."
