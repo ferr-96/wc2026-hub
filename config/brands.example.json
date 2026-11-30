@@ -1,0 +1,84 @@
+{
+  "brands": [
+    {
+      "brand_id": "brand_001",
+      "slug": "luckystar-th",
+      "display_name": "LuckyStar",
+      "market_id": "th",
+      "theme": {
+        "primary": "#E63946",
+        "secondary": "#1D3557",
+        "logo_url": "/assets/brands/brand_001/logo.png",
+        "logo_dark_url": "/assets/brands/brand_001/logo-dark.png",
+        "font_family": "Inter"
+      },
+      "urls": {
+        "deposit": "https://luckystar.example.com/deposit",
+        "support": "https://luckystar.example.com/support",
+        "terms": "https://luckystar.example.com/terms"
+      },
+      "telegram": {
+        "bot_token_env": "TG_BOT_BRAND_001",
+        "channel_id": "-1001234567890"
+      },
+      "features": {
+        "prediction_game": true,
+        "push_notifications": true,
+        "leaderboard": true
+      }
+    },
+    {
+      "brand_id": "brand_002",
+      "slug": "goldwin-my",
+      "display_name": "GoldWin",
+      "market_id": "my",
+      "theme": {
+        "primary": "#FFB703",
+        "secondary": "#023047",
+        "logo_url": "/assets/brands/brand_002/logo.png",
+        "logo_dark_url": "/assets/brands/brand_002/logo-dark.png"
+      },
+      "urls": {
+        "deposit": "https://goldwin.example.com/deposit",
+        "support": "https://goldwin.example.com/support",
+        "terms": "https://goldwin.example.com/terms"
+      },
+      "telegram": {
+        "bot_token_env": "TG_BOT_BRAND_002",
+        "channel_id": "-1001234567891"
+      },
+      "features": {
+        "prediction_game": true,
+        "push_notifications": true,
+        "leaderboard": false
+      }
+    },
+    {
+      "brand_id": "brand_003",
+      "slug": "royalace-ph",
+      "display_name": "RoyalAce",
+      "market_id": "ph",
+      "theme": {
+        "primary": "#2A9D8F",
+        "secondary": "#264653",
+        "logo_url": "/assets/brands/brand_003/logo.png",
+        "logo_dark_url": "/assets/brands/brand_003/logo-dark.png",
+        "font_family": "Poppins"
+      },
+      "urls": {
+        "deposit": "https://royalace.example.com/deposit",
+        "support": "https://royalace.example.com/support",
+        "terms": "https://royalace.example.com/terms"
+      },
+      "telegram": {
+        "bot_token_env": "TG_BOT_BRAND_003",
+        "channel_id": "-1001234567892"
+      },
+      "features": {
+        "prediction_game": true,
+        "push_notifications": false,
+        "leaderboard": true
+      }
+    }
+  ]
+}
